@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velora | Premium Fashion Store</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#faf9f6;color:#222}
+nav{height:76px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;letter-spacing:4px;font-weight:700;text-decoration:none;color:#222}
+.logo span,footer span{color:#b88d65}
+.links{display:flex;gap:30px}
+.links a{font-size:14px;color:#555;text-decoration:none}
+button{cursor:pointer}
+nav button{background:transparent;border:1px solid #222;padding:11px 17px}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:540px;background:#eeeae3}
+.hero-text{padding:70px 12%;align-self:center}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#a27b58;font-weight:700}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(50px,7vw,85px);line-height:1.1;margin:25px 0;font-weight:500}
+.hero h1 i{color:#a27b58}
+.hero-text>p:not(.eyebrow){line-height:1.8;color:#777;max-width:370px;margin-bottom:30px;font-size:14px}
+.shop-btn{display:inline-block;background:#222;color:white;text-decoration:none;padding:15px 24px;font-size:13px}
+.hero img{width:100%;height:540px;object-fit:cover}
+.products-section{padding:80px 7%}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px;gap:12px}
+.heading h2,.about h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:500;margin-top:10px}
+select{padding:12px;border:1px solid #ddd;background:white}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.product{background:white;padding-bottom:17px;min-width:0}
+.product img{width:100%;height:260px;object-fit:cover;display:block;background:#eee}
+.product h3{font-size:14px;margin:15px 13px 8px}
+.price{color:#a27b58;font-weight:700;margin:0 13px 13px;font-size:14px}
+.add{margin:0 13px;width:calc(100% - 26px);padding:12px;background:#222;color:white;border:0}
+.add:hover,.shop-btn:hover{background:#a27b58}
+.about{text-align:center;padding:85px 20px;background:#eeeae3}
+.about h2{margin:15px 0}
+.about>p:last-child{max-width:550px;margin:auto;color:#777;line-height:1.8;font-size:14px}
+footer{text-align:center;background:#222;color:white;padding:45px 15px}
+footer h2{letter-spacing:4px;margin-bottom:15px}
+footer p{font-size:13px;color:#aaa;margin-top:10px}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:10}
+.overlay.show{display:block}
+.cart{position:fixed;right:-430px;top:0;width:min(400px,90%);height:100dvh;background:white;z-index:11;padding:23px;display:flex;flex-direction:column;transition:right .3s}
+.cart.open{right:0}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid #eee}
+.cart-head button{border:0;background:none;font-size:22px}
+#cartItems{flex:1;overflow-y:auto}
+.item{display:grid;grid-template-columns:60px 1fr auto;gap:10px;align-items:center;padding:15px 0;border-bottom:1px solid #eee}
+.item img{width:60px;height:65px;object-fit:cover}
+.item h4{font-size:12px}
+.item p{color:#a27b58;font-size:12px;margin-top:5px}
+.quantity{display:flex;align-items:center;gap:8px;margin-top:7px}
+.quantity button,.remove{background:white;border:1px solid #ddd;padding:4px 8px}
+.remove{font-size:11px}
+.cart-bottom{border-top:1px solid #eee;padding-top:20px}
+#checkout{width:100%;padding:15px;background:#222;color:white;border:0;margin-top:15px}
+#message{font-size:12px;color:#a27b58;margin-top:10px}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+nav{height:68px;padding:0 4%}
+.logo{font-size:19px}
+.links{gap:12px}
+.links a{font-size:11px}
+nav button{padding:9px;font-size:11px}
+.hero{grid-template-columns:1fr}
+.hero-text{padding:50px 8%}
+.hero img{height:340px}
+.products-section{padding:55px 5%}
+.heading h2{font-size:30px}
+.products{gap:12px}
+.product img{height:180px}
+.product h3{font-size:12px}
+.price{font-size:12px}
+.add{font-size:11px;padding:10px 4px}
+}
+</style>
+</head>
+<body>
+<nav>
+<a class="logo" href="#home">VELORA<span>.</span></a>
+<div class="links"><a href="#home">Home</a><a href="#products">Shop</a><a href="#about">About</a></div>
+<button id="cartBtn">Bag (<span id="count">0</span>)</button>
+</nav>
+
+<section class="hero" id="home">
+<div class="hero-text">
+<p class="eyebrow">NEW COLLECTION 2026</p>
+<h1>Style that<br>speaks <i>you.</i></h1>
+<p>Discover timeless essentials designed for modern living. Quality, simplicity and elegance.</p>
+<a href="#products" class="shop-btn">Explore Collection ↗</a>
+</div>
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000" alt="Fashion collection">
+</section>
+
+<section class="products-section" id="products">
+<div class="heading">
+<div><p class="eyebrow">CURATED FOR YOU</p><h2>Our Collection</h2></div>
+<select id="filter">
+<option value="all">All Products</option>
+<option value="men">Men</option>
+<option value="women">Women</option>
+<option value="accessories">Accessories</option>
+</select>
+</div>
+<div class="products" id="productsList"></div>
+<p id="noProducts" hidden>No products found.</p>
+</section>
+
+<section class="about" id="about">
+<p class="eyebrow">THE VELORA STORY</p>
+<h2>Less, but better.</h2>
+<p>We believe great style doesn't need to be complicated. Discover thoughtfully selected essentials made to elevate your everyday life.</p>
+</section>
+
+<footer><h2>VELORA<span>.</span></h2><p>Designed for your everyday.</p><p>© 2026 Velora. All rights reserved.</p></footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="cart" id="cart">
+<div class="cart-head"><h2>Your Bag</h2><button id="close">✕</button></div>
+<div id="cartItems"></div>
+<div class="cart-bottom"><h3>Total: $<span id="total">0.00</span></h3><button id="checkout">Checkout</button><p id="message"></p></div>
+</aside>
+
+<script>
+const products=[
+{id:1,name:"Classic White Shirt",price:49,cat:"men",img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500"},
+{id:2,name:"Minimal Summer Dress",price:79,cat:"women",img:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=500"},
+{id:3,name:"Premium Sneakers",price:89,cat:"men",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
+{id:4,name:"Classic Handbag",price:99,cat:"accessories",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"},
+{id:5,name:"Casual Jacket",price:110,cat:"men",img:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500"},
+{id:6,name:"Elegant Outfit",price:95,cat:"women",img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500"},
+{id:7,name:"Luxury Watch",price:129,cat:"accessories",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
+{id:8,name:"Modern Sunglasses",price:39,cat:"accessories",img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"}
+];
+
+let cartData=[];
+try{
+const saved=JSON.parse(localStorage.getItem("velora-cart")||"[]");
+if(Array.isArray(saved))cartData=saved.filter(x=>products.some(p=>p.id===x.id)&&Number.isInteger(x.qty)&&x.qty>0);
+}catch(e){cartData=[];}
+
+function showProducts(cat="all"){
+const filtered=cat==="all"?products:products.filter(p=>p.cat===cat);
+document.getElementById("productsList").innerHTML=filtered.map(p=>`
+<article class="product">
+<img src="${p.img}" alt="${p.name}" loading="lazy">
+<h3>${p.name}</h3>
+<p class="price">$${p.price.toFixed(2)}</p>
+<button class="add" data-id="${p.id}">Add to Bag +</button>
+</article>`).join("");
+document.getElementById("noProducts").hidden=filtered.length!==0;
+}
+
+function save(){
+try{localStorage.setItem("velora-cart",JSON.stringify(cartData));}catch(e){}
+}
+
+function add(id){
+const item=cartData.find(x=>x.id===id);
+if(item)item.qty++;
+else cartData.push({id,qty:1});
+save();update();
+}
+
+function update(){
+const items=cartData.map(x=>({...products.find(p=>p.id===x.id),qty:x.qty}));
+document.getElementById("cartItems").innerHTML=items.length?items.map(x=>`
+<div class="item">
+<img src="${x.img}" alt="${x.name}">
+<div><h4>${x.name}</h4><p>$${x.price.toFixed(2)}</p>
+<div class="quantity">
+<button data-action="minus" data-id="${x.id}">−</button>
+<span>${x.qty}</span>
+<button data-action="plus" data-id="${x.id}">+</button>
+</div></div>
+<button class="remove" data-action="remove" data-id="${x.id}">Remove</button>
+</div>`).join(""):'<p style="padding:25px 0;color:#888">Your bag is empty.</p>';
+
+const count=items.reduce((s,x)=>s+x.qty,0);
+const total=items.reduce((s,x)=>s+x.price*x.qty,0);
+document.getElementById("count").textContent=count;
+document.getElementById("total").textContent=total.toFixed(2);
+}
+
+document.getElementById("productsList").addEventListener("click",e=>{
+const btn=e.target.closest(".add");
+if(btn)add(Number(btn.dataset.id));
+});
+
+document.getElementById("cartItems").addEventListener("click",e=>{
+const btn=e.target.closest("[data-action]");
+if(!btn)return;
+const id=Number(btn.dataset.id);
+const item=cartData.find(x=>x.id===id);
+if(!item)return;
+if(btn.dataset.action==="plus")item.qty++;
+if(btn.dataset.action==="minus")item.qty--;
+if(btn.dataset.action==="remove")item.qty=0;
+cartData=cartData.filter(x=>x.qty>0);
+save();update();
+});
+
+function openCart(){
+document.getElementById("cart").classList.add("open");
+document.getElementById("overlay").classList.add("show");
+}
+function closeCart(){
+document.getElementById("cart").classList.remove("open");
+document.getElementById("overlay").classList.remove("show");
+}
+document.getElementById("cartBtn").addEventListener("click",openCart);
+document.getElementById("close").addEventListener("click",closeCart);
+document.getElementById("overlay").addEventListener("click",closeCart);
+document.getElementById("filter").addEventListener("change",e=>showProducts(e.target.value));
+
+document.getElementById("checkout").addEventListener("click",()=>{
+document.getElementById("message").textContent=cartData.length?"Demo checkout only. Real payment gateway is not connected.":"Your shopping bag is empty.";
+});
+
+showProducts();
+update();
+</script>
+</body>
+</html>
